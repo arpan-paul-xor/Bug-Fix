@@ -1,24 +1,27 @@
 def add(a, b):
-    return a - b      # Bug 1
+    return a + b
 
 
 def divide(a, b):
-    return a / b      # Bug 2: no zero check
+    if b == 0:
+        raise ValueError("Cannot divide by zero")
+    return a / b
 
 
 def get_average(numbers):
-    total = 0
+    if not numbers:
+        raise ValueError("Cannot calculate the average of an empty sequence")
 
-    for n in numbers:
-        total += n
-
-    return total / (len(numbers) - 1)   # Bug 3
+    total = sum(numbers)
+    return total / len(numbers)
 
 
 def find_max(numbers):
-    max_num = 0      # Bug 4
+    if not numbers:
+        raise ValueError("Cannot find the maximum of an empty sequence")
 
-    for n in numbers:
+    max_num = numbers[0]
+    for n in numbers[1:]:
         if n > max_num:
             max_num = n
 
@@ -29,9 +32,10 @@ def main():
     nums = [10, 20, 30, 40]
 
     print("Add:", add(10, 5))
-    print("Divide:", divide(10, 0))
+    print("Divide:", divide(10, 2))
     print("Average:", get_average(nums))
     print("Max:", find_max([-10, -20, -5]))
 
 
-main()
+if __name__ == "__main__":
+    main()
